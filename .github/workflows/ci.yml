@@ -1,7 +1,9 @@
 name: CI
 
 on:
+  # PR branches are tested by pull_request, so push only needs main
   push:
+    branches: [main]
   pull_request:
 
 jobs:
