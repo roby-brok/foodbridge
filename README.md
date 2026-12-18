@@ -30,7 +30,7 @@ python manage.py test
 python manage.py behave
 ```
 
-`behave` runs the acceptance tests in the `features` folder. Until FB-00d adds that folder, `python manage.py behave` stops with "No steps directory": that is expected, CI skips it. GitHub Actions runs the checks, the migrations, the unit tests and behave on every pull request and on every push to `main`.
+`behave` runs the acceptance tests in the `features` folder. GitHub Actions runs the checks, the migrations, the unit tests and behave on every pull request and on every push to `main`. The [test plan](docs/test-plan.md) says what we test and how.
 
 ## How we work on the code
 
@@ -39,8 +39,11 @@ python manage.py behave
 - Nobody pushes to `main`. Open a pull request: it needs one review and a green CI before it is merged.
 - Review circle: Blago reviews Roberto, Raf reviews Blago, Adrian reviews Raf, Roberto reviews Adrian.
 - Never commit passwords or keys. The real `DJANGO_SECRET_KEY` comes from the environment.
+- A story is Done only when it meets our [Definition of Done](docs/definition-of-done.md).
 
 ## Project layout
 
 - `config/` project settings and URLs
 - `accounts/` our User model, with a role (donor, recipient or admin) and an organisation
+- `features/` behave scenarios, with their steps in `features/steps/`
+- `docs/` our Definition of Done and test plan

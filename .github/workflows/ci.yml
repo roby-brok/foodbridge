@@ -29,11 +29,5 @@ jobs:
       - name: Unit tests
         run: python manage.py test
 
-      # the first scenario comes with FB-00d, until then there is nothing to run
       - name: Acceptance tests (behave)
-        run: |
-          if ls features/*.feature > /dev/null 2>&1; then
-            python manage.py behave
-          else
-            echo "No feature files yet"
-          fi
+        run: python manage.py behave
