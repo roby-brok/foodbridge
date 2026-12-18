@@ -30,7 +30,7 @@ python manage.py test
 python manage.py behave
 ```
 
-`behave` runs the acceptance tests in the `features` folder (the first one comes with FB-00d). GitHub Actions runs the checks, the migrations, the unit tests and behave on every push.
+`behave` runs the acceptance tests in the `features` folder. Until FB-00d adds that folder, `python manage.py behave` stops with "No steps directory": that is expected, CI skips it. GitHub Actions runs the checks, the migrations, the unit tests and behave on every pull request and on every push to `main`.
 
 ## How we work on the code
 
