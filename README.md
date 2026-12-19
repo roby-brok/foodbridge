@@ -46,4 +46,4 @@ python manage.py behave
 - `config/` project settings and URLs
 - `accounts/` our User model, with a role (donor, recipient or admin) and an organisation
 - `features/` behave scenarios, with their steps in `features/steps/`
-- `docs/` our Definition of Done, test plan and [entity-relationship diagram](docs/erd.md)
+- `docs/` our Definition of Done, test plan, [entity-relationship diagram](docs/erd.md), [use cases and requirements](docs/use-cases-and-requirements.md) and [stakeholders and personas](docs/stakeholders-and-personas.md)

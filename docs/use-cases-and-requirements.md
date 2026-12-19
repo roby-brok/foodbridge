@@ -94,7 +94,7 @@ All eight features of the brief, with the stories that build them.
 | N4 | **Error messages:** wrong input is refused with a clear message that says what to fix, for example a deadline in the past | Unit tests and behave scenarios on the forms | FB-03, FB-07, FB-12, FB-18d |
 | N5 | **Access control:** each role is refused on the pages of the others, and the search box is safe from SQL injection | Automatic security tests | FB-02, FB-30 |
 | N6 | **Personal data:** we keep only the personal data we need and say why on a privacy page | Personal data list | FB-31 |
-| N7 | **UK time:** deadlines and collection times are in UK time | Unit tests on deadlines | FB-07, FB-11 |
+| N7 | **UK time:** deadlines and collection times are in UK time | Unit tests on deadlines | FB-03, FB-05, FB-07, FB-11 |
 
 ## Not in the pilot
 
