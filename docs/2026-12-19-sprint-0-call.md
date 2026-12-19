@@ -1,6 +1,6 @@
 # Sprint 0 call, Saturday 19 December 2026
 
-- **Time:** 15:30 to 17:00
+- **Time:** 13:30 to 15:00 UK time (15:30 to 17:00 Bulgarian time)
 - **Where:** [TO ADD]
 - **Present:** Raf, Blago, Adrian, Roberto
 - **Minutes taken by:** [TO ADD]
