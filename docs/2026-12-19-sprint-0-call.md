@@ -63,11 +63,13 @@ All planned stories, 52 points, Raf explaining each one. The "Planned" column is
 
 ## 6. Accepted by the Product Owner
 
+Raf accepted these after the call, on 19 December, and moved them to Done in Jira at 16:33 UK time. He confirmed it in his review of this pull request.
+
 | Item | Accepted by Raf? |
 |---|---|
-| FOOD-1 (FB-00a) Project, User model, CI | [TO ADD] |
-| FOOD-4 (FB-00d) Definition of Done, test plan, behave | [TO ADD] |
-| FOOD-5 (FB-20) Entity-relationship diagram | [TO ADD] |
+| FOOD-1 (FB-00a) Project, User model, CI | Yes, 19 December, after the call |
+| FOOD-4 (FB-00d) Definition of Done, test plan, behave | Yes, 19 December, after the call |
+| FOOD-5 (FB-20) Entity-relationship diagram | Yes, 19 December, after the call |
 
 ## Actions
 
