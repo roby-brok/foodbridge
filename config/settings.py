@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'behave_django',
     'accounts',
+    'listings',
 ]
 
 MIDDLEWARE = [
