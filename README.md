@@ -45,5 +45,6 @@ python manage.py behave
 
 - `config/` project settings and URLs
 - `accounts/` our User model, with a role (donor, recipient or admin) and an organisation
+- `listings/` the surplus food that donors offer (FB-03), following the [ER diagram](docs/erd.md)
 - `features/` behave scenarios, with their steps in `features/steps/`
 - `docs/` our Definition of Done, test plan and [entity-relationship diagram](docs/erd.md)
