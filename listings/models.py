@@ -55,6 +55,17 @@ class Listing(models.Model):
     def __str__(self):
         return f"{self.title} ({self.quantity} {self.unit})"
 
+    @property
+    def current_status(self):
+        """The status to show to people: Expired as soon as the deadline passes (FB-05).
+
+        The saved status can be behind until the FB-11 command runs.
+        """
+        is_open = self.status in (self.Status.AVAILABLE, self.Status.RESERVED)
+        if is_open and self.collection_deadline <= timezone.now():
+            return self.Status.EXPIRED
+        return self.Status(self.status)
+
     def clean(self):
         # only new listings: an old one may have passed its deadline already (FB-05, FB-11)
         if self._state.adding and self.collection_deadline and self.collection_deadline <= timezone.now():
