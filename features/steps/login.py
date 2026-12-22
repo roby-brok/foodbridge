@@ -4,7 +4,6 @@ from django.urls import reverse
 
 from accounts.models import User
 
-PASSWORD = "a-long-test-password"
 # The donor and recipient pages exist only in the tests, the admin page is the real admin site.
 PAGES = {"Donor": "/test/donor/", "Recipient": "/test/recipient/", "Admin": "/admin/"}
 
@@ -23,13 +22,15 @@ def not_logged_in(context):
 @given('I am logged in as a "{role}"')
 @given('I am logged in as an "{role}"')
 def logged_in_as(context, role):
-    user = User.objects.create_user(username="sam", password=PASSWORD, role=User.Role[role.upper()])
-    context.test.client.force_login(user)
+    # force_login needs no password, and hashing one is slow
+    context.test.client.force_login(User.objects.create_user(username="sam", role=User.Role[role.upper()]))
 
 
 @given("a registered user")
 def registered_user(context):
-    context.user = User.objects.create_user(username="maria", password=PASSWORD, role=User.Role.DONOR)
+    context.user = User.objects.create_user(
+        username="maria", password="a-long-test-password", role=User.Role.DONOR
+    )
 
 
 @when("I open a page that needs an account")

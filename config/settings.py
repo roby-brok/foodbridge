@@ -33,7 +33,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
+    'config.apps.FoodBridgeAdminConfig',  # Django's admin site, for the admin role only
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',

@@ -75,10 +75,8 @@ class RoleAccessTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        cls.users = {
-            role: User.objects.create_user(username=role.value, password="a-long-test-password", role=role)
-            for role in User.Role
-        }
+        # force_login needs no password, and hashing one is slow
+        cls.users = {role: User.objects.create_user(username=role.value, role=role) for role in User.Role}
 
     def setUp(self):
         self.enterContext(self.settings(ROOT_URLCONF="accounts.pages_for_tests"))
@@ -99,7 +97,7 @@ class RoleAccessTests(TestCase):
         self.assertRedirects(self.client.get("/admin/"), f"{reverse('admin:login')}?next=/admin/")
 
     def test_a_user_without_a_role_gets_403(self):
-        self.client.force_login(User.objects.create_user(username="norole", password="a-long-test-password"))
+        self.client.force_login(User.objects.create_user(username="norole"))
         for page in self.PAGES.values():
             with self.subTest(page=page):
                 self.assertEqual(self.client.get(page).status_code, 403)
