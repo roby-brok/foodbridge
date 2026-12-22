@@ -46,6 +46,7 @@ python manage.py behave
 - `config/` project settings and URLs
 - `accounts/` our User model, with a role (donor, recipient or admin) and an organisation, and the login page. Every page needs an account, and `role_required` in `accounts/roles.py` limits a page to one role (FB-02)
 - `listings/` the surplus food that donors offer (FB-03), following the [ER diagram](docs/erd.md)
-- `templates/` the base page that our pages extend
+- `templates/` the base page of the site. A new page starts with `{% extends "base.html" %}` and fills the blocks `title` and `content` (FB-27)
+- `static/site.css` the look of the site, for a phone first. The classes to use in a page are explained at the top of the file
 - `features/` behave scenarios, with their steps in `features/steps/`
 - `docs/` our Definition of Done, test plan, [entity-relationship diagram](docs/erd.md), [use cases and requirements](docs/use-cases-and-requirements.md) and [stakeholders and personas](docs/stakeholders-and-personas.md)
