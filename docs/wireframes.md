@@ -1,6 +1,6 @@
 # Wireframes
 
-FB-23 (Jira FOOD-8). Five screens, drawn for a phone first, so that we agree them before we code. They show what is on each screen and in which order. Colours and fonts come later, with the base page (FB-27).
+FB-23 (Jira FOOD-8). Five screens, drawn for a phone first, so that we agree them before we code. They show what is on each screen and in which order. Colours and fonts are not in the drawings: they came with the base page (FB-27), in `static/site.css`.
 
 The fields come from the Jira stories and the [entity-relationship diagram](erd.md). All names, places, food and numbers are invented.
 

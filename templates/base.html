@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+{% load static %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} - FoodBridge</title>
+  <link rel="stylesheet" href="{% static 'site.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to the content</a>
+  <header>
+    <a class="brand" href="{% url 'home' %}">FoodBridge</a>
+    {% if user.is_authenticated %}
+    <nav aria-label="Main menu">
+      <a href="{% url 'home' %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Home</a>
+    </nav>
+    {% endif %}
+  </header>
+  <main id="content">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
