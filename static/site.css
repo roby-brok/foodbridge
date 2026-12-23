@@ -90,6 +90,7 @@ main {
   max-width: 64rem;
   margin: 0 auto;
   padding: 1rem;
+  overflow-wrap: anywhere; /* a long word must not make a phone scroll sideways */
 }
 
 h1 {
@@ -137,7 +138,6 @@ dt {
 
 dd {
   margin: 0 0 0.75rem;
-  overflow-wrap: anywhere;
 }
 
 /* Forms: the label is above its field, and everything is big enough for a thumb */
