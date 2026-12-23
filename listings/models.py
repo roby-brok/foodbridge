@@ -2,6 +2,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
+from django.urls import reverse
 from django.utils import timezone
 
 
@@ -54,6 +55,9 @@ class Listing(models.Model):
 
     def __str__(self):
         return f"{self.title} ({self.quantity} {self.unit})"
+
+    def get_absolute_url(self):
+        return reverse("listing", args=[self.pk])
 
     @property
     def current_status(self):

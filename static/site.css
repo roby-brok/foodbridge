@@ -130,6 +130,16 @@ h2 {
   font-weight: 600;
 }
 
+/* The details of one thing: the name of each field above its value */
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0 0 0.75rem;
+  overflow-wrap: anywhere;
+}
+
 /* Forms: the label is above its field, and everything is big enough for a thumb */
 form > div {
   margin-bottom: 1rem;
