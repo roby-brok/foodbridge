@@ -60,7 +60,7 @@ All planned stories, 52 points, Raf explaining each one. The "Planned" column is
 
 - Everyone can work on 21, 22, 23, 29 and 30 December: yes
 - 2 and 3 January added to Sprint 2: not decided, it depends on our progress (still open on 27 December)
-  - Added later: at the Sprint 1 planning on 27 December we decided that both are working days (recorded on FOOD-15). Sprint 2 now has five: 30 December and 2, 3, 4 and 5 January.
+  - Added later: at the Sprint 1 planning on 27 December we decided that both are working days. Later that day we agreed new dates: Sprint 2 is 30 December, 2 and 3 January, and Sprint 3 is 4 and 5 January. Both decisions are recorded on FOOD-15.
 
 ## 6. Accepted by the Product Owner
 
