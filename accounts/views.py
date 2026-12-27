@@ -20,8 +20,3 @@ def register(request):
         login(request, form.save())
         return redirect(settings.LOGIN_REDIRECT_URL)
     return render(request, "accounts/register.html", {"form": form})
-
-
-def home(request):
-    # a simple page to land on, until the team agrees what people see after the login
-    return render(request, "accounts/home.html")
