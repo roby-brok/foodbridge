@@ -38,17 +38,21 @@ class LoginTests(TestCase):
             username="maria", password="a-long-test-password", role=User.Role.DONOR
         )
 
-    def log_in(self, page="/login/", username="maria", password="a-long-test-password"):
-        return self.client.post(page, {"username": username, "password": password})
+    def log_in(self, page="/login/", username="maria", password="a-long-test-password", **options):
+        return self.client.post(page, {"username": username, "password": password}, **options)
 
     def test_anyone_can_open_the_login_page(self):
         response = self.client.get(reverse("login"))
         self.assertContains(response, 'name="username"')
         self.assertContains(response, 'name="password"')
 
-    def test_the_right_password_logs_in_and_opens_the_home_page(self):
-        self.assertRedirects(self.log_in(), reverse("home"))
+    def test_the_right_password_logs_in_and_opens_the_food_list(self):
+        self.assertRedirects(self.log_in(), reverse("listings"))
         self.assertEqual(self.client.session[SESSION_KEY], str(self.maria.pk))
+
+    def test_who_starts_at_the_front_page_gets_the_food_list_too(self):
+        login_page = self.client.get("/").url
+        self.assertRedirects(self.log_in(page=login_page, follow=True), reverse("listings"))
 
     def test_after_the_login_you_get_the_page_you_asked_for(self):
         # without the "?from=email" we could not tell it from the normal page after the login
@@ -59,7 +63,7 @@ class LoginTests(TestCase):
 
     def test_the_login_does_not_send_you_to_another_site(self):
         response = self.log_in(page="/login/?next=https://example.com/")
-        self.assertRedirects(response, reverse("home"))
+        self.assertRedirects(response, reverse("listings"))
 
     def test_a_wrong_login_does_not_say_which_part_was_wrong(self):
         for username, password in [("maria", "not-the-password"), ("nobody", "a-long-test-password")]:
