@@ -22,6 +22,7 @@ class LogOutTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.donor = User.objects.create_user(username="maria", role=User.Role.DONOR)
+        cls.charity = User.objects.create_user(username="samuel", role=User.Role.RECIPIENT)
         cls.admin = User.objects.create_user(username="staff", role=User.Role.ADMIN)
         cls.listing = Listing.objects.create(
             donor=cls.donor,
@@ -38,12 +39,12 @@ class LogOutTests(TestCase):
         self.assertIsNotNone(form, "this page has no log out button")
         return form
 
-    def test_every_page_has_the_button(self):
+    def test_every_page_has_the_button_for_every_role(self):
         for user, page, status in [
             (self.donor, reverse("listings"), 200),
             (self.donor, reverse("create_listing"), 200),
-            (self.donor, self.listing.get_absolute_url(), 200),
-            (self.donor, reverse("admin:index"), 403),  # the page "You cannot open this page"
+            (self.charity, self.listing.get_absolute_url(), 200),
+            (self.charity, reverse("admin:index"), 403),  # the page "You cannot open this page"
             (self.admin, reverse("admin:index"), 200),
         ]:
             with self.subTest(user=user.username, page=page):
