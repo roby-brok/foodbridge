@@ -6,6 +6,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from accounts.models import User
+from listings.forms import ListingForm
 from listings.models import Listing
 
 
@@ -62,8 +63,13 @@ class CreateListingTests(TestCase):
             Listing.objects.get().collection_deadline, datetime(year, 7, 1, 17, 0, tzinfo=ZoneInfo("UTC"))
         )
 
+    def test_a_saved_deadline_fits_the_date_picker(self):
+        # the picker stays empty for any other format, and FB-04 opens this form with a saved listing
+        deadline = datetime(2099, 1, 2, 18, 0, tzinfo=ZoneInfo("Europe/London"))
+        form = ListingForm(instance=Listing(collection_deadline=deadline))
+        self.assertIn('value="2099-01-02T18:00"', str(form["collection_deadline"]))
+
     def test_a_mistake_does_not_empty_the_form(self):
-        # the date picker only accepts this format, and shows nothing for any other
         response = self.create(quantity="0", collection_deadline="2099-01-02T18:00")
         self.assertContains(response, 'value="2099-01-02T18:00"')
         self.assertContains(response, 'value="Mixed vegetables"')
