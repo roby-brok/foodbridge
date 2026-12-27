@@ -10,7 +10,10 @@ FB-25 (Jira FOOD-16). One classmate uses the app and thinks aloud, so that we fi
 
 ## Before the test
 
-- Make a test donor account, because registration (FB-01) may not be ready.
+- Make a test donor account, because registration (FB-01) may not be ready:
+  1. Run `python manage.py createsuperuser` and log in at `/admin/`.
+  2. Users, Add user: a username, a password, role Donor, organisation "Test Shop". Save.
+  3. Log in with the new account in a private window. There is no log out yet (FOOD-44).
 - Use invented food and an invented address only.
 - Open the login page and check that you can create a listing yourself.
 
