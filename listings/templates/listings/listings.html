@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Food on offer{% endblock %}
+
+{% block content %}
+<h1>Food on offer</h1>
+{% if listings %}
+<div class="cards">
+  {% for listing in listings %}
+  <article>
+    <h2>{{ listing.title }}</h2>
+    <p><span class="status">{{ listing.get_status_display }}</span></p>
+    <p>{{ listing.quantity }} {{ listing.get_unit_display }}, {{ listing.get_category_display }}</p>
+    <p>Deadline: {{ listing.collection_deadline|date:"D j M Y, H:i" }}</p>
+    <p>{{ listing.location }}</p>
+    {% if listing.description %}<p>{{ listing.description|linebreaksbr }}</p>{% endif %}
+    <p>From {{ listing.donor.organisation|default:listing.donor.username }}</p>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p>There is no food on offer right now.</p>
+{% endif %}
+{% endblock %}
