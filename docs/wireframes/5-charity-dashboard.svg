@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="918" viewBox="0 0 464 918" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Wireframe 5: charity dashboard</title>
+  <desc id="desc">Phone screen with the scheduled collections, soonest first, each with time, location, donor and a cancel button, then the recent collected and cancelled items.</desc>
+  <rect width="464" height="918" fill="#ffffff"/>
+
+  <!-- phone, 360 px wide -->
+  <rect x="52" y="12" width="360" height="894" rx="18" fill="#ffffff" stroke="#333333" stroke-width="3"/>
+
+  <!-- what fits on a phone before you scroll -->
+  <line x1="4" y1="652" x2="460" y2="652" stroke="#1a56b0" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="4" y="646" font-size="12" fill="#1a56b0">640 px</text>
+
+  <!-- header -->
+  <text x="68" y="46" font-size="19" fill="#222222" font-weight="bold">FoodBridge</text>
+  <rect x="312" y="18" width="84" height="44" rx="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="354" y="45" font-size="15" fill="#222222" text-anchor="middle">Log out</text>
+  <line x1="52" y1="68" x2="412" y2="68" stroke="#8a8a8a" stroke-width="1.5"/>
+
+  <!-- menu, the current page is bold and underlined -->
+  <text x="142" y="98" font-size="16" fill="#222222" font-weight="bold" text-anchor="middle">Dashboard</text>
+  <rect x="66" y="111" width="152" height="4" fill="#222222"/>
+  <text x="322" y="98" font-size="16" fill="#222222" text-anchor="middle">Search food</text>
+  <line x1="52" y1="116" x2="412" y2="116" stroke="#8a8a8a" stroke-width="1.5"/>
+
+  <!-- heading -->
+  <text x="68" y="154" font-size="24" fill="#222222" font-weight="bold">Your dashboard</text>
+  <text x="68" y="182" font-size="15" fill="#555555">Example Food Charity</text>
+
+  <!-- Scheduled collections (2) -->
+  <text x="68" y="232" font-size="18" fill="#222222" font-weight="bold">Scheduled collections (2)</text>
+
+  <!-- card: Mixed vegetables -->
+  <rect x="68" y="244" width="328" height="206" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="80" y="273" font-size="17" fill="#222222" font-weight="bold">Mixed vegetables</text>
+  <rect x="301" y="254" width="83" height="26" rx="4" fill="#f1f1f1" stroke="#222222" stroke-width="1.5"/>
+  <text x="342.5" y="272" font-size="14" fill="#222222" font-weight="bold" text-anchor="middle">Reserved</text>
+  <text x="80" y="305" font-size="15" fill="#222222" font-weight="bold">Collection: Tue 22 Dec, 16:30</text>
+  <text x="80" y="329" font-size="15" fill="#222222" font-weight="bold">12 High Street, Northtown NT1 2AB</text>
+  <text x="80" y="353" font-size="15" fill="#222222">From Example Supermarket</text>
+  <text x="80" y="377" font-size="15" fill="#222222">12 kg, fruit and veg</text>
+  <rect x="80" y="390" width="304" height="48" rx="6" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+  <text x="232" y="420" font-size="16" fill="#222222" font-weight="bold" text-anchor="middle">Cancel reservation</text>
+
+  <!-- card: Tinned soup -->
+  <rect x="68" y="462" width="328" height="206" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="80" y="491" font-size="17" fill="#222222" font-weight="bold">Tinned soup</text>
+  <rect x="301" y="472" width="83" height="26" rx="4" fill="#f1f1f1" stroke="#222222" stroke-width="1.5"/>
+  <text x="342.5" y="490" font-size="14" fill="#222222" font-weight="bold" text-anchor="middle">Reserved</text>
+  <text x="80" y="523" font-size="15" fill="#222222" font-weight="bold">Collection: Wed 23 Dec, 10:00</text>
+  <text x="80" y="547" font-size="15" fill="#222222" font-weight="bold">3 Mill Lane, Northtown NT1 5CD</text>
+  <text x="80" y="571" font-size="15" fill="#222222">From Example Café</text>
+  <text x="80" y="595" font-size="15" fill="#222222">3 boxes, dry food</text>
+  <rect x="80" y="608" width="304" height="48" rx="6" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+  <text x="232" y="638" font-size="16" fill="#222222" font-weight="bold" text-anchor="middle">Cancel reservation</text>
+
+  <!-- Recent -->
+  <text x="68" y="710" font-size="18" fill="#222222" font-weight="bold">Recent</text>
+
+  <!-- card: Yoghurt -->
+  <rect x="68" y="722" width="328" height="76" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="80" y="751" font-size="17" fill="#222222" font-weight="bold">Yoghurt</text>
+  <rect x="293" y="732" width="91" height="26" rx="4" fill="#f1f1f1" stroke="#222222" stroke-width="1.5"/>
+  <text x="338.5" y="750" font-size="14" fill="#222222" font-weight="bold" text-anchor="middle">Collected</text>
+  <text x="80" y="783" font-size="15" fill="#222222">4 boxes, Fri 18 Dec, 15:00</text>
+
+  <!-- card: Apples -->
+  <rect x="68" y="810" width="328" height="76" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="80" y="839" font-size="17" fill="#222222" font-weight="bold">Apples</text>
+  <rect x="293" y="820" width="91" height="26" rx="4" fill="#f1f1f1" stroke="#222222" stroke-width="1.5"/>
+  <text x="338.5" y="838" font-size="14" fill="#222222" font-weight="bold" text-anchor="middle">Cancelled</text>
+  <text x="80" y="871" font-size="15" fill="#222222">10 kg, Thu 17 Dec, 12:00</text>
+
+  <!-- numbered notes, explained in docs/wireframes.md -->
+  <line x1="402" y1="92" x2="428" y2="92" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="92" r="12" fill="#1a56b0"/>
+  <text x="440" y="97" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">1</text>
+  <line x1="402" y1="226" x2="428" y2="226" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="226" r="12" fill="#1a56b0"/>
+  <text x="440" y="231" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">2</text>
+  <line x1="402" y1="312" x2="428" y2="312" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="312" r="12" fill="#1a56b0"/>
+  <text x="440" y="317" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">3</text>
+  <line x1="402" y1="414" x2="428" y2="414" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="414" r="12" fill="#1a56b0"/>
+  <text x="440" y="419" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">4</text>
+  <line x1="402" y1="704" x2="428" y2="704" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="704" r="12" fill="#1a56b0"/>
+  <text x="440" y="709" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">5</text>
+</svg>

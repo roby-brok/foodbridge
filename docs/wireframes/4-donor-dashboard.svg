@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="816" viewBox="0 0 464 816" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Wireframe 4: donor dashboard</title>
+  <desc id="desc">Phone screen with the collections due first, then the listings that are not reserved yet, then the totals for listed, collected and expired.</desc>
+  <rect width="464" height="816" fill="#ffffff"/>
+
+  <!-- phone, 360 px wide -->
+  <rect x="52" y="12" width="360" height="792" rx="18" fill="#ffffff" stroke="#333333" stroke-width="3"/>
+
+  <!-- what fits on a phone before you scroll -->
+  <line x1="4" y1="652" x2="460" y2="652" stroke="#1a56b0" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="4" y="646" font-size="12" fill="#1a56b0">640 px</text>
+
+  <!-- header -->
+  <text x="68" y="46" font-size="19" fill="#222222" font-weight="bold">FoodBridge</text>
+  <rect x="312" y="18" width="84" height="44" rx="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="354" y="45" font-size="15" fill="#222222" text-anchor="middle">Log out</text>
+  <line x1="52" y1="68" x2="412" y2="68" stroke="#8a8a8a" stroke-width="1.5"/>
+
+  <!-- menu, the current page is bold and underlined -->
+  <text x="142" y="98" font-size="16" fill="#222222" font-weight="bold" text-anchor="middle">Dashboard</text>
+  <rect x="66" y="111" width="152" height="4" fill="#222222"/>
+  <text x="322" y="98" font-size="16" fill="#222222" text-anchor="middle">Create listing</text>
+  <line x1="52" y1="116" x2="412" y2="116" stroke="#8a8a8a" stroke-width="1.5"/>
+
+  <!-- heading -->
+  <text x="68" y="154" font-size="24" fill="#222222" font-weight="bold">Your dashboard</text>
+  <text x="68" y="182" font-size="15" fill="#555555">Example Supermarket</text>
+
+  <!-- Collections due (1) -->
+  <text x="68" y="232" font-size="18" fill="#222222" font-weight="bold">Collections due (1)</text>
+
+  <!-- card: Mixed vegetables -->
+  <rect x="68" y="244" width="328" height="206" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="80" y="273" font-size="17" fill="#222222" font-weight="bold">Mixed vegetables</text>
+  <rect x="301" y="254" width="83" height="26" rx="4" fill="#f1f1f1" stroke="#222222" stroke-width="1.5"/>
+  <text x="342.5" y="272" font-size="14" fill="#222222" font-weight="bold" text-anchor="middle">Reserved</text>
+  <text x="80" y="305" font-size="15" fill="#222222" font-weight="bold">Collection: Tue 22 Dec, 16:30</text>
+  <text x="80" y="329" font-size="15" fill="#222222">By Example Food Charity</text>
+  <text x="80" y="353" font-size="15" fill="#222222">12 kg, fruit and veg</text>
+  <text x="80" y="377" font-size="15" fill="#222222">Deadline: Tue 22 Dec, 18:00</text>
+  <rect x="80" y="390" width="304" height="48" rx="6" fill="#333333" stroke="#333333" stroke-width="2"/>
+  <text x="232" y="420" font-size="16" fill="#ffffff" font-weight="bold" text-anchor="middle">Confirm collection</text>
+
+  <!-- Not reserved yet (1) -->
+  <text x="68" y="492" font-size="18" fill="#222222" font-weight="bold">Not reserved yet (1)</text>
+
+  <!-- card: Bread rolls -->
+  <rect x="68" y="504" width="328" height="158" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="80" y="533" font-size="17" fill="#222222" font-weight="bold">Bread rolls</text>
+  <rect x="293" y="514" width="91" height="26" rx="4" fill="#f1f1f1" stroke="#222222" stroke-width="1.5"/>
+  <text x="338.5" y="532" font-size="14" fill="#222222" font-weight="bold" text-anchor="middle">Available</text>
+  <text x="80" y="565" font-size="15" fill="#222222">40 items, bakery</text>
+  <text x="80" y="589" font-size="15" fill="#222222" font-weight="bold">Deadline: Tue 22 Dec, 20:00</text>
+  <rect x="80" y="602" width="304" height="48" rx="6" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+  <text x="232" y="632" font-size="16" fill="#222222" font-weight="bold" text-anchor="middle">Edit</text>
+
+  <!-- Totals -->
+  <text x="68" y="704" font-size="18" fill="#222222" font-weight="bold">Totals</text>
+  <rect x="68" y="716" width="101.333" height="72" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="118.667" y="748" font-size="22" fill="#222222" font-weight="bold" text-anchor="middle">8</text>
+  <text x="118.667" y="773" font-size="15" fill="#222222" text-anchor="middle">Listed</text>
+  <rect x="181.333" y="716" width="101.333" height="72" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="232" y="748" font-size="22" fill="#222222" font-weight="bold" text-anchor="middle">5</text>
+  <text x="232" y="773" font-size="15" fill="#222222" text-anchor="middle">Collected</text>
+  <rect x="294.667" y="716" width="101.333" height="72" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="345.333" y="748" font-size="22" fill="#222222" font-weight="bold" text-anchor="middle">1</text>
+  <text x="345.333" y="773" font-size="15" fill="#222222" text-anchor="middle">Expired</text>
+
+  <!-- numbered notes, explained in docs/wireframes.md -->
+  <line x1="402" y1="92" x2="428" y2="92" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="92" r="12" fill="#1a56b0"/>
+  <text x="440" y="97" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">1</text>
+  <line x1="402" y1="226" x2="428" y2="226" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="226" r="12" fill="#1a56b0"/>
+  <text x="440" y="231" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">2</text>
+  <line x1="402" y1="300" x2="428" y2="300" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="300" r="12" fill="#1a56b0"/>
+  <text x="440" y="305" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">3</text>
+  <line x1="402" y1="414" x2="428" y2="414" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="414" r="12" fill="#1a56b0"/>
+  <text x="440" y="419" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">4</text>
+  <line x1="402" y1="486" x2="428" y2="486" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="486" r="12" fill="#1a56b0"/>
+  <text x="440" y="491" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">5</text>
+  <line x1="402" y1="626" x2="428" y2="626" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="626" r="12" fill="#1a56b0"/>
+  <text x="440" y="631" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">6</text>
+  <line x1="402" y1="752" x2="428" y2="752" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="752" r="12" fill="#1a56b0"/>
+  <text x="440" y="757" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">7</text>
+</svg>

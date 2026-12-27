@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="664" viewBox="0 0 464 664" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Wireframe 1: login</title>
+  <desc id="desc">Phone screen with a place for an error message, the username, the password, a log in button and a button to register an organisation.</desc>
+  <rect width="464" height="664" fill="#ffffff"/>
+
+  <!-- phone, 360 px wide -->
+  <rect x="52" y="12" width="360" height="640" rx="18" fill="#ffffff" stroke="#333333" stroke-width="3"/>
+
+  <!-- header -->
+  <text x="68" y="46" font-size="19" fill="#222222" font-weight="bold">FoodBridge</text>
+  <line x1="52" y1="68" x2="412" y2="68" stroke="#8a8a8a" stroke-width="1.5"/>
+
+  <!-- heading -->
+  <text x="68" y="106" font-size="24" fill="#222222" font-weight="bold">Log in</text>
+
+  <!-- message, only after a wrong username or password -->
+  <rect x="68" y="130" width="328" height="58" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="80" y="154" font-size="15" fill="#222222" font-weight="bold">Wrong username or password.</text>
+  <text x="80" y="175" font-size="15" fill="#222222">Please try again.</text>
+
+  <!-- field: Username -->
+  <text x="68" y="221" font-size="15" fill="#222222" font-weight="bold">Username</text>
+  <rect x="68" y="229" width="328" height="48" rx="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="80" y="259" font-size="16" fill="#222222">maria</text>
+
+  <!-- field: Password -->
+  <text x="68" y="308" font-size="15" fill="#222222" font-weight="bold">Password</text>
+  <rect x="68" y="316" width="328" height="48" rx="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+  <text x="80" y="346" font-size="16" fill="#222222">••••••••</text>
+
+  <!-- log in button -->
+  <rect x="68" y="380" width="328" height="48" rx="6" fill="#333333" stroke="#333333" stroke-width="2"/>
+  <text x="232" y="410" font-size="16" fill="#ffffff" font-weight="bold" text-anchor="middle">Log in</text>
+  <line x1="68" y1="456" x2="396" y2="456" stroke="#8a8a8a" stroke-width="1.5"/>
+
+  <!-- registration -->
+  <text x="68" y="490" font-size="16" fill="#222222">New to FoodBridge?</text>
+  <rect x="68" y="506" width="328" height="48" rx="6" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+  <text x="232" y="536" font-size="16" fill="#222222" font-weight="bold" text-anchor="middle">Register your organisation</text>
+
+  <!-- numbered notes, explained in docs/wireframes.md -->
+  <line x1="402" y1="159" x2="428" y2="159" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="159" r="12" fill="#1a56b0"/>
+  <text x="440" y="164" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">1</text>
+  <line x1="402" y1="253" x2="428" y2="253" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="253" r="12" fill="#1a56b0"/>
+  <text x="440" y="258" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">2</text>
+  <line x1="402" y1="340" x2="428" y2="340" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="340" r="12" fill="#1a56b0"/>
+  <text x="440" y="345" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">3</text>
+  <line x1="402" y1="404" x2="428" y2="404" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="404" r="12" fill="#1a56b0"/>
+  <text x="440" y="409" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">4</text>
+  <line x1="402" y1="530" x2="428" y2="530" stroke="#1a56b0" stroke-width="1.5"/>
+  <circle cx="440" cy="530" r="12" fill="#1a56b0"/>
+  <text x="440" y="535" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">5</text>
+</svg>
