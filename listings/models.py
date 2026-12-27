@@ -72,5 +72,9 @@ class Listing(models.Model):
 
     def clean(self):
         # only new listings: an old one may have passed its deadline already (FB-05, FB-11)
-        if self._state.adding and self.collection_deadline and self.collection_deadline <= timezone.now():
+        if not self._state.adding:
+            return
+        if self.donor_id and self.donor.role != self.donor.Role.DONOR:
+            raise ValidationError("Only a donor can offer food.")
+        if self.collection_deadline and self.collection_deadline <= timezone.now():
             raise ValidationError({"collection_deadline": "The collection deadline must be in the future."})
