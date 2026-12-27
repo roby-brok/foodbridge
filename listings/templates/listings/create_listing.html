@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Create a listing{% endblock %}
+
+{% block content %}
+<div class="narrow">
+  <h1>Create a listing</h1>
+  <p>Every field is required, except the description.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Create listing</button>
+  </form>
+</div>
+{% endblock %}
