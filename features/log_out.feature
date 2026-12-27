@@ -4,7 +4,8 @@ Feature: Log out
 
   Scenario: Every page has a log out button when I am logged in
     Given I am logged in as an "Admin"
-    When I open the food list, a listing, the listing form and the admin site
+    And a listing with the status "Available"
+    When I open the food list, the listing, the listing form and the admin site
     Then every one of them has a log out button
 
   Scenario: After I log out I see the login page
