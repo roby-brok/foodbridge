@@ -1,16 +1,16 @@
 # Sprint 0 call, Saturday 19 December 2026
 
 - **Time:** 13:30 to 15:00 UK time (15:30 to 17:00 Bulgarian time)
-- **Where:** [TO ADD]
+- **Where:** Discord
 - **Present:** Raf, Blago, Adrian, Roberto
-- **Minutes taken by:** [TO ADD]
+- **Minutes taken by:** Blago
 - **Roles this sprint:** Blago Scrum Master (runs the call), Raf Product Owner, Roberto Lead Developer, Adrian Test Lead. The team confirmed the roles on Discord, by 19 December.
 
 ## 1. The plan
 
 Do we agree the Group Plan and the Sprint Roadmap as they are?
 
-- Agreed: [TO ADD: yes, or the changes]
+- Agreed: yes, as they are
 
 ## 2. Planning Poker
 
@@ -58,8 +58,8 @@ All planned stories, 52 points, Raf explaining each one. The "Planned" column is
 
 ## 5. Dates
 
-- Everyone can work on 21, 22, 23, 29 and 30 December: [TO ADD]
-- 2 and 3 January added to Sprint 2: [TO ADD: yes or no]
+- Everyone can work on 21, 22, 23, 29 and 30 December: yes
+- 2 and 3 January added to Sprint 2: not decided, it depends on our progress (still open on 27 December)
 
 ## 6. Accepted by the Product Owner
 
