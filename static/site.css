@@ -149,6 +149,8 @@ dd {
 
 /* Forms: the label is above its field, and everything is big enough for a thumb */
 form > div {
+  display: flex;
+  flex-direction: column;
   margin-bottom: 1rem;
 }
 
@@ -211,6 +213,12 @@ button {
   background: var(--error-background);
   color: var(--error);
   list-style: none;
+}
+
+/* Django writes the message of a field above its box, our wireframes have it under the box */
+form > div > .errorlist {
+  order: 1;
+  margin: 0.5rem 0 0;
 }
 
 @media (min-width: 48rem) {
