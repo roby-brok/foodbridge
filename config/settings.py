@@ -52,6 +52,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     # Every page needs an account, unless its view is marked @login_not_required.
     'django.contrib.auth.middleware.LoginRequiredMiddleware',
+    # After a log out, the Back button must not show the old page.
+    'config.middleware.do_not_keep_pages',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
