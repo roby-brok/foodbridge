@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}{{ listing.title }}{% endblock %}
+
+{% block content %}
+<div class="narrow">
+  <h1>{{ listing.title }}</h1>
+  <p>Status: <span class="status">{{ listing.current_status.label }}</span></p>
+  <dl>
+    <dt>Collect before</dt>
+    <dd>{{ listing.collection_deadline|date:"D j M Y, H:i" }}</dd>
+    <dt>Location</dt>
+    <dd>{{ listing.location }}</dd>
+    <dt>Quantity</dt>
+    <dd>{{ listing.quantity }} {{ listing.get_unit_display }}</dd>
+    <dt>Category</dt>
+    <dd>{{ listing.get_category_display }}</dd>
+    {% if listing.description %}
+    <dt>Description</dt>
+    <dd>{{ listing.description|linebreaksbr }}</dd>
+    {% endif %}
+    <dt>Offered by</dt>
+    <dd>{{ listing.donor.organisation|default:listing.donor.username }}</dd>
+  </dl>
+</div>
+{% endblock %}
