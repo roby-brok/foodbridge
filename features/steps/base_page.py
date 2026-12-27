@@ -6,7 +6,7 @@ from django.urls import reverse
 
 @when("I open the home page")
 def open_home_page(context):
-    context.response = context.test.client.get(reverse("home"))
+    context.response = context.test.client.get(reverse("home"), follow=True)
 
 
 @when("I open the login page")

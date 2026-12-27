@@ -56,7 +56,7 @@ class LoginTests(TestCase):
 
     def test_after_the_login_you_get_the_page_you_asked_for(self):
         # without the "?from=email" we could not tell it from the normal page after the login
-        asked_for = reverse("home") + "?from=email"
+        asked_for = reverse("listings") + "?from=email"
         sent_to = self.client.get(asked_for)
         self.assertRedirects(sent_to, f"{reverse('login')}?{urlencode({'next': asked_for})}")
         self.assertRedirects(self.log_in(page=sent_to.url), asked_for)
