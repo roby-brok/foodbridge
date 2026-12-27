@@ -133,5 +133,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Must stay in the first migration: Django cannot swap the user model later.
 AUTH_USER_MODEL = 'accounts.User'
 
+LOGOUT_REDIRECT_URL = 'login'  # also after a log out in the admin site
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'home'
