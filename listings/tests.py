@@ -92,3 +92,11 @@ class ListingModelTests(TestCase):
         self.make_listing().save()
         with self.assertRaises(ProtectedError):
             self.donor.delete()
+
+    def test_only_a_donor_can_offer_food(self):
+        # a foreign key cannot look at the role, so clean() does (docs/erd.md)
+        for role in (User.Role.RECIPIENT, User.Role.ADMIN, ""):
+            with self.subTest(role=role):
+                user = User.objects.create_user(username=f"a-{role}", role=role)
+                with self.assertRaisesMessage(ValidationError, "Only a donor can offer food."):
+                    self.make_listing(donor=user).full_clean()
