@@ -137,4 +137,4 @@ AUTH_USER_MODEL = 'accounts.User'
 
 LOGOUT_REDIRECT_URL = 'login'  # also after a log out in the admin site
 LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'home'
+LOGIN_REDIRECT_URL = 'listings'

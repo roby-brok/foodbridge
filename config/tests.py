@@ -21,11 +21,11 @@ class BasePageTests(TestCase):
     def test_the_menu_is_only_there_after_the_login(self):
         self.assertNotContains(self.client.get(reverse("login")), "<nav")
         self.log_in()
-        self.assertContains(self.client.get(reverse("home")), "<nav")
+        self.assertContains(self.client.get(reverse("listings")), "<nav")
 
     def test_the_menu_marks_the_page_you_are_on(self):
         self.log_in()
-        self.assertContains(self.client.get(reverse("home")), 'aria-current="page"', count=1)
+        self.assertContains(self.client.get(reverse("listings")), 'aria-current="page"', count=1)
         self.assertNotContains(self.client.get(reverse("login")), 'aria-current="page"')
 
     def test_a_403_says_what_happened_and_shows_the_way_back(self):
