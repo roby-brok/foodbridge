@@ -77,3 +77,9 @@ class LogOutTests(TestCase):
         self.client.force_login(self.donor)
         self.assertEqual(self.client.get(reverse("logout")).status_code, 405)
         self.assertEqual(self.client.get(reverse("listings")).status_code, 200)
+
+    def test_the_browser_does_not_keep_the_pages(self):
+        # otherwise the Back button still shows the last page after the log out
+        self.client.force_login(self.donor)
+        response = self.client.get(reverse("listings"))
+        self.assertIn("no-store", response.headers.get("Cache-Control", ""))
