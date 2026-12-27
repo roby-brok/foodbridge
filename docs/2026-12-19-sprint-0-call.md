@@ -4,7 +4,7 @@
 - **Where:** [TO ADD]
 - **Present:** Raf, Blago, Adrian, Roberto
 - **Minutes taken by:** [TO ADD]
-- **Roles this sprint:** Blago Scrum Master (runs the call), Raf Product Owner, Roberto Lead Developer, Adrian Test Lead. The team confirmed the roles on Discord before the call, on [TO ADD: date].
+- **Roles this sprint:** Blago Scrum Master (runs the call), Raf Product Owner, Roberto Lead Developer, Adrian Test Lead. The team confirmed the roles on Discord, by 19 December.
 
 ## 1. The plan
 
@@ -53,8 +53,8 @@ All planned stories, 52 points, Raf explaining each one. The "Planned" column is
 2. Can the tutor act as FoodBridge, our client, at our reviews?
 3. Can the tutor give short feedback on the backlog before Sprint 1 planning on 21 December?
 
-- Sent by: [TO ADD]
-- Sent on: [TO ADD]
+- Sent by: Roberto, by email
+- Sent on: 22 December 2026, two days later than planned (recorded on FOOD-3). No reply yet on that day.
 
 ## 5. Dates
 
