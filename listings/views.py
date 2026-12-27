@@ -1,4 +1,4 @@
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
 from accounts.models import User
@@ -14,6 +14,12 @@ def show_listings(request):
         status=Listing.Status.AVAILABLE, collection_deadline__gt=timezone.now()
     ).select_related("donor")
     return render(request, "listings/listings.html", {"listings": listings})
+
+
+def show_listing(request, pk):
+    """One listing with its status, for every role (FB-05)."""
+    listing = get_object_or_404(Listing.objects.select_related("donor"), pk=pk)
+    return render(request, "listings/listing.html", {"listing": listing})
 
 
 @role_required(User.Role.DONOR)
