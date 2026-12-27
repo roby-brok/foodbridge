@@ -80,3 +80,9 @@ class ListingPageTests(TestCase):
         # Django uses this after a form is saved, and for "View on site" in the admin site
         listing = self.make_listing()
         self.assertEqual(listing.get_absolute_url(), reverse("listing", args=[listing.pk]))
+
+    def test_the_food_list_links_to_the_page(self):
+        listing = self.make_listing()
+        self.client.force_login(self.donor)
+        link = f'<a href="{listing.get_absolute_url()}">Mixed vegetables</a>'
+        self.assertContains(self.client.get(reverse("listings")), link, html=True)
