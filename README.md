@@ -32,6 +32,8 @@ python manage.py behave
 
 `behave` runs the acceptance tests in the `features` folder. GitHub Actions runs the checks, the migrations, the unit tests and behave on every pull request and on every push to `main`. The [test plan](docs/test-plan.md) says what we test and how.
 
+A scenario with the tag `@wip` is agreed but not built yet, so behave skips it (see `behave.ini`). When you start the story, remove the tag from its `.feature` file.
+
 ## How we work on the code
 
 - One branch per story, named after it, for example `fb-03-create-listing`.
