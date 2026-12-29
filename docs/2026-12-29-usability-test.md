@@ -10,12 +10,10 @@ FB-25 (Jira FOOD-16). One classmate uses the app and thinks aloud, so that we fi
 
 ## Before the test
 
-- Make a test donor account, because registration (FB-01) may not be ready:
-  1. Run `python manage.py createsuperuser` and log in at `/admin/`.
-  2. Users, Add user: a username, a password, role Donor, organisation "Test Shop". Save.
-  3. Log in with the new account in a private window. There is no log out yet (FOOD-44).
+- Start the app with an empty database: `python manage.py migrate`, then `python manage.py runserver`.
+- Open http://127.0.0.1:8000/ in a private window, so the browser does not fill in somebody's real details. You should see the login page.
+- The classmate makes their own account. Give them this on paper: organisation "Test Shop", email `shop@example.com`. They invent a username and a password that they do not use anywhere else.
 - Use invented food and an invented address only.
-- Open the login page and check that you can create a listing yourself.
 
 ## What to say at the start
 
@@ -27,9 +25,11 @@ Read one task at a time. Do not name the buttons.
 
 | # | Task | It worked if | Result | What they did and said |
 |---|---|---|---|---|
-| 1 | "You work at a shop. Log in with this account." | They are logged in | [TO ADD] | [TO ADD] |
+| 1 | "You work at Test Shop and you want to give away food that is left over. Start using FoodBridge." | They have a donor account and see the food list | [TO ADD] | [TO ADD] |
 | 2 | "You have 40 bread rolls left over. Offer them, to be collected by 18:00 tomorrow." | The listing is in the food list with the right deadline | [TO ADD] | [TO ADD] |
-| 3 | "Somebody asks if your bread is still free, and until when. Find out." | They name the status and the deadline | [TO ADD] | [TO ADD] |
+| 3 | "It is a few hours later. Somebody asks if your bread is still free, and until when. Find out." | They log in, and name the status and the deadline | [TO ADD] | [TO ADD] |
+
+Before task 3, close all private windows and open the login page in a new one, so they have to log in.
 
 Result: easy, with difficulty, or not done.
 
