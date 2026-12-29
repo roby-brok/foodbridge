@@ -8,8 +8,8 @@
 <div class="cards">
   {% for listing in listings %}
   <article>
-    <h2>{{ listing.title }}</h2>
-    <p><span class="status">{{ listing.get_status_display }}</span></p>
+    <h2><a href="{{ listing.get_absolute_url }}">{{ listing.title }}</a></h2>
+    <p><span class="status">{{ listing.current_status.label }}</span></p>
     <p>{{ listing.quantity }} {{ listing.get_unit_display }}, {{ listing.get_category_display }}</p>
     <p>Deadline: {{ listing.collection_deadline|date:"D j M Y, H:i" }}</p>
     <p>{{ listing.location }}</p>
