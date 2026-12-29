@@ -18,6 +18,10 @@
       <a href="{% url 'create_listing' %}"{% if request.resolver_match.url_name == 'create_listing' %} aria-current="page"{% endif %}>Create listing</a>
       {% endif %}
     </nav>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit">Log out</button>
+    </form>
     {% endif %}
   </header>
   <main id="content">

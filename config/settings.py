@@ -52,6 +52,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     # Every page needs an account, unless its view is marked @login_not_required.
     'django.contrib.auth.middleware.LoginRequiredMiddleware',
+    # After a log out, the Back button must not show the old page.
+    'config.middleware.do_not_keep_pages',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -133,5 +135,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Must stay in the first migration: Django cannot swap the user model later.
 AUTH_USER_MODEL = 'accounts.User'
 
+LOGOUT_REDIRECT_URL = 'login'  # also after a log out in the admin site
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'listings'
