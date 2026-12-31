@@ -1,9 +1,10 @@
 /* The look of the whole site (FB-27), for a phone first.
 
-   Four classes to use in a page:
+   Five classes to use in a page:
    .narrow  a page with a form: one column in the middle, also on a laptop
    .cards   a list: one column on a phone, more on a laptop
    .status  a status, as a word in a box (FB-05)
+   .search  the filters above a list: one column on a phone, one row on a laptop (FB-06)
    .button  a link that looks like a button, for the second choice on a page (FB-01) */
 
 :root {
@@ -245,5 +246,16 @@ form > div > .errorlist {
 
   main {
     padding: 2rem;
+  }
+
+  .search {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 1rem;
+    align-items: end;
+  }
+
+  .search button {
+    margin-bottom: 1rem; /* the same as the fields, so that they stand on one line */
   }
 }
