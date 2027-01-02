@@ -4,7 +4,12 @@
 
 {% block content %}
 <h1>Food on offer</h1>
+<form class="search" role="search">
+  {{ form }}
+  <button type="submit">Search</button>
+</form>
 {% if listings %}
+<p>{{ listings|length }} listing{{ listings|length|pluralize }}</p>
 <div class="cards">
   {% for listing in listings %}
   <article>
@@ -18,6 +23,8 @@
   </article>
   {% endfor %}
 </div>
+{% elif form.has_changed %}
+<p>No food matches your search.</p>
 {% else %}
 <p>There is no food on offer right now.</p>
 {% endif %}

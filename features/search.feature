@@ -1,4 +1,3 @@
-@wip
 Feature: Search and filter donations
   As a charity I want to filter by text, category and location
   so that I find food we can collect.
