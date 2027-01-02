@@ -19,12 +19,14 @@ def reserve(context, collection_time):
     context.response = context.test.client.post(reserve_page(context), data, follow=True)
 
 
-def reserved_listing(context, charity):
+def reserved_listing(context, charity, deadline=None):
     """A listing that the charity has reserved already, for a scenario about what happens next."""
-    context.listing = make_listing("Reserved", timezone.now() + timedelta(days=1))
+    context.listing = make_listing("Reserved", deadline or timezone.now() + timedelta(days=1))
     context.charity = charity
     context.reservation = Reservation.objects.create(
-        listing=context.listing, recipient=charity, collection_time=timezone.now() + timedelta(hours=2)
+        listing=context.listing,
+        recipient=charity,
+        collection_time=context.listing.collection_deadline - timedelta(hours=1),
     )
 
 
@@ -38,6 +40,11 @@ def switch_is_off(context):
 @given("I have reserved a listing")
 def i_have_reserved(context):
     reserved_listing(context, User.objects.get(role=User.Role.RECIPIENT))
+
+
+@given("I have reserved a listing with a deadline at {clock}")
+def i_have_reserved_until(context, clock):
+    reserved_listing(context, User.objects.get(role=User.Role.RECIPIENT), at(clock))
 
 
 @given("a listing that a charity has reserved")
