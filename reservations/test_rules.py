@@ -157,7 +157,9 @@ class DatabaseRepositoryTests(RepositoryTests, TestCase):
         self.repository = DatabaseReservations()
 
     def test_the_food_is_saved_as_reserved(self):
-        before = self.listing.updated_at
+        # an hour ago, because two times in a row can be the same on Windows
+        before = self.listing.updated_at - timedelta(hours=1)
+        Listing.objects.update(updated_at=before)
         self.reserve(self.listing, self.charity)
         self.listing.refresh_from_db()
         self.assertEqual(self.listing.status, Listing.Status.RESERVED)
