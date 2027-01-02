@@ -202,6 +202,14 @@ class DatabaseRepositoryTests(RepositoryTests, TestCase):
         self.listing.refresh_from_db()
         self.assertEqual(self.listing.status, Listing.Status.RESERVED)
 
+    def test_if_the_food_expired_in_the_meantime_nothing_is_saved(self):
+        reservation = self.reserve(self.listing, self.charity)
+        Listing.objects.update(status=Listing.Status.EXPIRED)
+        with self.assertRaises(CollectionNotConfirmed):
+            self.repository.collect(reservation)
+        reservation.refresh_from_db()
+        self.assertEqual(reservation.status, Reservation.Status.ACTIVE)
+
     def test_cancelled_and_collected_reservations_are_not_active(self):
         for status in ("cancelled", "collected"):
             Reservation.objects.create(
