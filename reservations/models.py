@@ -31,3 +31,7 @@ class Reservation(models.Model):
 
     def __str__(self):
         return f"{self.listing.title} for {self.recipient}"
+
+    def can_be_seen_by(self, user):
+        """Other charities and donors only see that the food is reserved, not by whom (FB-07)."""
+        return user.role == user.Role.ADMIN or user.pk in (self.recipient_id, self.listing.donor_id)

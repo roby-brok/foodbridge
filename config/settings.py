@@ -139,3 +139,7 @@ AUTH_USER_MODEL = 'accounts.User'
 LOGOUT_REDIRECT_URL = 'login'  # also after a log out in the admin site
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'listings'
+
+# The reservations switch (FB-29): nobody can reserve food while it is off.
+# It stays off on main until FB-11 and FB-12 are Done. Set RESERVATIONS_ON=1 to try it on your laptop.
+RESERVATIONS_ON = os.environ.get('RESERVATIONS_ON', '0') == '1'

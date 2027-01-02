@@ -118,6 +118,16 @@ h2 {
   line-height: 1.25;
 }
 
+h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
 .narrow {
   max-width: 28rem;
   margin: 0 auto;
@@ -142,6 +152,19 @@ h2 {
   border: 1px solid var(--border);
   border-radius: 4px;
   font-weight: 600;
+}
+
+/* What happened after the last action, for example "You have reserved this food." */
+.messages {
+  margin-bottom: 1rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--brand);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.messages p {
+  margin: 0.5rem 0;
 }
 
 hr {
