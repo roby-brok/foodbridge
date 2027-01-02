@@ -18,5 +18,11 @@
   {% if can_reserve %}
   <a class="button" href="{% url 'reserve' listing.pk %}">Reserve</a>
   {% endif %}
+  {% if can_confirm %}
+  <form method="post" action="{% url 'confirm_collection' listing.pk %}">
+    {% csrf_token %}
+    <button type="submit">Confirm collection</button>
+  </form>
+  {% endif %}
 </div>
 {% endblock %}

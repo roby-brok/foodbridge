@@ -19,3 +19,11 @@ class FoodNotAvailable(ReservationRefused):
     """Nobody can reserve this food now, so the page sends the charity back to the food list."""
 
     message = "This food is no longer available."
+
+
+class OnlyForTheDonor(ReservationRefused):
+    message = "Only the donor of this food can confirm the collection."
+
+
+class CollectionNotConfirmed(ReservationRefused):
+    message = "This food has no active reservation, so there is no collection to confirm."

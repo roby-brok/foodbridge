@@ -5,7 +5,7 @@ from django.utils import timezone
 
 from listings.models import Listing
 
-from .exceptions import FoodNotAvailable
+from .exceptions import CollectionNotConfirmed, FoodNotAvailable
 from .models import Reservation
 
 
@@ -26,6 +26,13 @@ class ReservationRepository(ABC):
     @abstractmethod
     def active_of(self, recipient):
         """The active reservations of a charity, the nearest collection first."""
+
+    @abstractmethod
+    def collect(self, reservation):
+        """Make the reservation and its listing Collected, both or nothing.
+
+        Raises CollectionNotConfirmed if the reservation is not active any more.
+        """
 
 
 class DatabaseReservations(ReservationRepository):
@@ -48,3 +55,17 @@ class DatabaseReservations(ReservationRepository):
 
     def active_of(self, recipient):
         return recipient.reservations.filter(status=Reservation.Status.ACTIVE).select_related("listing")
+
+    @transaction.atomic
+    def collect(self, reservation):
+        # as in add: the database looks at both statuses again while it changes them
+        now = timezone.now()
+        changed = Reservation.objects.filter(pk=reservation.pk, status=Reservation.Status.ACTIVE).update(
+            status=Reservation.Status.COLLECTED, updated_at=now
+        ) and Listing.objects.filter(pk=reservation.listing_id, status=Listing.Status.RESERVED).update(
+            status=Listing.Status.COLLECTED, updated_at=now
+        )
+        if not changed:
+            raise CollectionNotConfirmed
+        reservation.status = Reservation.Status.COLLECTED
+        reservation.listing.status = Listing.Status.COLLECTED
