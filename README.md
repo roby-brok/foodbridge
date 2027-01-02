@@ -48,6 +48,7 @@ A scenario with the tag `@wip` is agreed but not built yet, so behave skips it (
 - `config/` project settings and URLs
 - `accounts/` our User model, with a role (donor, recipient or admin) and an organisation, and the login and registration pages. Every page needs an account, unless its view is marked `@login_not_required`, and `role_required` in `accounts/roles.py` limits a page to one role (FB-01, FB-02)
 - `listings/` the surplus food that donors offer (FB-03), following the [ER diagram](docs/erd.md). Show `current_status` to people, not `status`: it says Expired as soon as the deadline passes (FB-05)
+- `reservations/` the food that charities have reserved (FB-07), following the [ER diagram](docs/erd.md)
 - `templates/` the base page of the site. A new page starts with `{% extends "base.html" %}` and fills the blocks `title` and `content` (FB-27)
 - `static/site.css` the look of the site, for a phone first. The classes to use in a page are explained at the top of the file
 - `features/` behave scenarios, with their steps in `features/steps/`

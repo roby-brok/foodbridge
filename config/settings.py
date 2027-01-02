@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'behave_django',
     'accounts',
     'listings',
+    'reservations',
 ]
 
 MIDDLEWARE = [
