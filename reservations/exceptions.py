@@ -19,3 +19,11 @@ class FoodNotAvailable(ReservationRefused):
     """Nobody can reserve this food now, so the page sends the charity back to the food list."""
 
     message = "This food is no longer available."
+
+
+class NotYourReservation(ReservationRefused):
+    message = "Only the charity that reserved the food or an admin can cancel."
+
+
+class ReservationNotActive(ReservationRefused):
+    message = "This reservation is not active any more."

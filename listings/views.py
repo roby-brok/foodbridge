@@ -46,6 +46,7 @@ def show_listing(request, pk):
     reservation = DatabaseReservations().active_for(listing)
     if reservation and not reservation.can_be_seen_by(request.user):
         reservation = None
+    can_cancel = bool(reservation) and reservation.can_be_cancelled_by(request.user)
     can_reserve = (
         settings.RESERVATIONS_ON
         and request.user.role == User.Role.RECIPIENT
@@ -54,7 +55,7 @@ def show_listing(request, pk):
     return render(
         request,
         "listings/listing.html",
-        {"listing": listing, "reservation": reservation, "can_reserve": can_reserve},
+        {"listing": listing, "reservation": reservation, "can_cancel": can_cancel, "can_reserve": can_reserve},
     )
 
 

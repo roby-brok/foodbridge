@@ -1,11 +1,11 @@
 from accounts.models import User
 from listings.models import Listing
 
-from .exceptions import CollectionTimeRefused, FoodNotAvailable, OnlyForCharities
+from .exceptions import CollectionTimeRefused, FoodNotAvailable, NotYourReservation, OnlyForCharities
 
 
 class ReservationService:
-    """The rules for reserving food. They know nothing about pages or the database (FB-07).
+    """The rules for reserving and cancelling. They know nothing about pages or the database (FB-07, FB-08).
 
     The repository and the clock come from outside, so a test can use a fake one.
     """
@@ -32,3 +32,9 @@ class ReservationService:
         """
         if listing.status != Listing.Status.AVAILABLE:
             raise FoodNotAvailable
+
+    def cancel(self, reservation, user):
+        if not reservation.can_be_cancelled_by(user):
+            raise NotYourReservation
+        is_late = reservation.listing.collection_deadline <= self.clock()
+        self.repository.cancel(reservation, Listing.Status.EXPIRED if is_late else Listing.Status.AVAILABLE)

@@ -15,6 +15,12 @@
     <dd>{{ reservation.collection_time|date:"D j M Y, H:i" }}</dd>
   </dl>
   {% endif %}
+  {% if can_cancel %}
+  <form method="post" action="{% url 'cancel_reservation' reservation.pk %}">
+    {% csrf_token %}
+    <button type="submit">Cancel the reservation</button>
+  </form>
+  {% endif %}
   {% if can_reserve %}
   <a class="button" href="{% url 'reserve' listing.pk %}">Reserve</a>
   {% endif %}
