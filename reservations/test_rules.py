@@ -8,6 +8,7 @@ from django.test import SimpleTestCase, TestCase
 from accounts.models import User
 from listings.models import Listing
 from reservations.exceptions import (
+    CollectionNotConfirmed,
     CollectionTimeRefused,
     FoodNotAvailable,
     NotYourReservation,
@@ -48,6 +49,12 @@ class FakeReservations(ReservationRepository):
 
     def active_of(self, recipient):
         return [r for r in self.saved if r.recipient_id == recipient.pk and r.status == "active"]
+
+    def collect(self, reservation):
+        if reservation not in self.saved or self.active_for(reservation.listing) is not reservation:
+            raise CollectionNotConfirmed
+        reservation.status = Reservation.Status.COLLECTED
+        reservation.listing.status = Listing.Status.COLLECTED
 
 
 def make_people_and_food():
@@ -207,6 +214,22 @@ class RepositoryTests:
             self.repository.cancel(reservation, Listing.Status.AVAILABLE)
         self.assertEqual(reservation.listing.status, Listing.Status.EXPIRED)
 
+    def test_a_collected_reservation_cannot_be_cancelled(self):
+        reservation = self.reserve(self.listing, self.charity)
+        self.repository.collect(reservation)
+        with self.assertRaises(ReservationNotActive):
+            self.repository.cancel(reservation, Listing.Status.AVAILABLE)
+        self.assertEqual(reservation.listing.status, Listing.Status.COLLECTED)
+
+    def test_a_collection_changes_the_reservation_and_the_food_once(self):
+        reservation = self.reserve(self.listing, self.charity)
+        self.repository.collect(reservation)
+        self.assertEqual(reservation.status, Reservation.Status.COLLECTED)
+        self.assertEqual(reservation.listing.status, Listing.Status.COLLECTED)
+        self.assertIsNone(self.repository.active_for(self.listing))
+        with self.assertRaises(CollectionNotConfirmed):
+            self.repository.collect(reservation)
+
 
 class FakeRepositoryTests(RepositoryTests, SimpleTestCase):
     def setUp(self):
@@ -259,6 +282,31 @@ class DatabaseRepositoryTests(RepositoryTests, TestCase):
         with patch.object(Listing.objects, "filter", side_effect=RuntimeError), self.assertRaises(RuntimeError):
             self.repository.cancel(reservation, Listing.Status.AVAILABLE)
         self.assertEqual(Reservation.objects.get().status, Reservation.Status.ACTIVE)
+
+    def test_a_collection_is_saved_in_both_tables(self):
+        reservation = self.reserve(self.listing, self.charity)
+        self.repository.collect(reservation)
+        self.listing.refresh_from_db()
+        reservation.refresh_from_db()
+        self.assertEqual(self.listing.status, Listing.Status.COLLECTED)
+        self.assertEqual(reservation.status, Reservation.Status.COLLECTED)
+
+    def test_a_reservation_cancelled_in_the_meantime_cannot_be_collected(self):
+        # the donor read the page before the charity cancelled, and the food is still saved as reserved
+        reservation = self.reserve(self.listing, self.charity)
+        Reservation.objects.update(status=Reservation.Status.CANCELLED)
+        with self.assertRaises(CollectionNotConfirmed):
+            self.repository.collect(reservation)
+        self.listing.refresh_from_db()
+        self.assertEqual(self.listing.status, Listing.Status.RESERVED)
+
+    def test_if_the_food_expired_in_the_meantime_nothing_is_saved(self):
+        reservation = self.reserve(self.listing, self.charity)
+        Listing.objects.update(status=Listing.Status.EXPIRED)
+        with self.assertRaises(CollectionNotConfirmed):
+            self.repository.collect(reservation)
+        reservation.refresh_from_db()
+        self.assertEqual(reservation.status, Reservation.Status.ACTIVE)
 
     def test_cancelled_and_collected_reservations_are_not_active(self):
         for status in ("cancelled", "collected"):

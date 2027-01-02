@@ -11,10 +11,12 @@ from accounts.roles import role_required
 from listings.models import Listing
 
 from .exceptions import (
+    CollectionNotConfirmed,
     CollectionTimeRefused,
     FoodNotAvailable,
     NotYourReservation,
     OnlyForCharities,
+    OnlyForTheDonor,
     ReservationNotActive,
 )
 from .forms import ReserveForm
@@ -64,3 +66,18 @@ def cancel(request, pk):
     except ReservationNotActive as refused:
         messages.error(request, str(refused))
     return redirect(reservation.listing)
+
+
+@require_POST
+@role_required(User.Role.DONOR)
+def confirm_collection(request, listing_pk):
+    """The donor confirms that the food was picked up (FB-14). The rules are in service.py."""
+    listing = get_object_or_404(Listing, pk=listing_pk)
+    try:
+        reservation_service().confirm_collection(listing, request.user)
+        messages.success(request, "You have confirmed the collection.")
+    except OnlyForTheDonor as refused:
+        raise PermissionDenied from refused
+    except CollectionNotConfirmed as refused:
+        messages.error(request, str(refused))
+    return redirect(listing)

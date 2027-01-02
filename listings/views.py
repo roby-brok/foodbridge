@@ -52,10 +52,21 @@ def show_listing(request, pk):
         and request.user.role == User.Role.RECIPIENT
         and listing.current_status == Listing.Status.AVAILABLE
     )
+    can_confirm = (
+        reservation
+        and listing.can_be_confirmed_by(request.user)
+        and listing.current_status == Listing.Status.RESERVED
+    )
     return render(
         request,
         "listings/listing.html",
-        {"listing": listing, "reservation": reservation, "can_cancel": can_cancel, "can_reserve": can_reserve},
+        {
+            "listing": listing,
+            "reservation": reservation,
+            "can_cancel": can_cancel,
+            "can_reserve": can_reserve,
+            "can_confirm": can_confirm,
+        },
     )
 
 

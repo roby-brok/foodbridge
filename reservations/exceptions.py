@@ -27,3 +27,11 @@ class NotYourReservation(ReservationRefused):
 
 class ReservationNotActive(ReservationRefused):
     message = "This reservation is not active any more."
+
+
+class OnlyForTheDonor(ReservationRefused):
+    message = "Only the donor of this food can confirm the collection."
+
+
+class CollectionNotConfirmed(ReservationRefused):
+    message = "This food has no active reservation, so there is no collection to confirm."
