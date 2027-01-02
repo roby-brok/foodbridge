@@ -1,4 +1,3 @@
-@wip
 Feature: Confirm a collection
   As a donor I want to confirm the food was picked up
   so that the status is correct.

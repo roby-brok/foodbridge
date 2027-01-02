@@ -7,7 +7,7 @@ from django.test import SimpleTestCase, TestCase
 
 from accounts.models import User
 from listings.models import Listing
-from reservations.exceptions import CollectionTimeRefused, FoodNotAvailable, OnlyForCharities
+from reservations.exceptions import CollectionNotConfirmed, CollectionTimeRefused, FoodNotAvailable, OnlyForCharities
 from reservations.models import Reservation
 from reservations.repository import DatabaseReservations, ReservationRepository
 from reservations.service import ReservationService
@@ -36,6 +36,12 @@ class FakeReservations(ReservationRepository):
 
     def active_of(self, recipient):
         return [r for r in self.saved if r.recipient_id == recipient.pk and r.status == "active"]
+
+    def collect(self, reservation):
+        if reservation not in self.saved or self.active_for(reservation.listing) is not reservation:
+            raise CollectionNotConfirmed
+        reservation.status = Reservation.Status.COLLECTED
+        reservation.listing.status = Listing.Status.COLLECTED
 
 
 def make_people_and_food():
@@ -142,6 +148,15 @@ class RepositoryTests:
         self.assertEqual(self.repository.active_for(self.listing), reservation)
         self.assertEqual(list(self.repository.active_of(self.other)), [])
 
+    def test_a_collection_changes_the_reservation_and_the_food_once(self):
+        reservation = self.reserve(self.listing, self.charity)
+        self.repository.collect(reservation)
+        self.assertEqual(reservation.status, Reservation.Status.COLLECTED)
+        self.assertEqual(reservation.listing.status, Listing.Status.COLLECTED)
+        self.assertIsNone(self.repository.active_for(self.listing))
+        with self.assertRaises(CollectionNotConfirmed):
+            self.repository.collect(reservation)
+
 
 class FakeRepositoryTests(RepositoryTests, SimpleTestCase):
     def setUp(self):
@@ -169,6 +184,23 @@ class DatabaseRepositoryTests(RepositoryTests, TestCase):
         self.listing.refresh_from_db()
         self.assertEqual(self.listing.status, Listing.Status.AVAILABLE)
         self.assertIsNone(self.repository.active_for(self.listing))
+
+    def test_a_collection_is_saved_in_both_tables(self):
+        reservation = self.reserve(self.listing, self.charity)
+        self.repository.collect(reservation)
+        self.listing.refresh_from_db()
+        reservation.refresh_from_db()
+        self.assertEqual(self.listing.status, Listing.Status.COLLECTED)
+        self.assertEqual(reservation.status, Reservation.Status.COLLECTED)
+
+    def test_a_reservation_cancelled_in_the_meantime_cannot_be_collected(self):
+        # the donor read the page before the charity cancelled, and the food is still saved as reserved
+        reservation = self.reserve(self.listing, self.charity)
+        Reservation.objects.update(status=Reservation.Status.CANCELLED)
+        with self.assertRaises(CollectionNotConfirmed):
+            self.repository.collect(reservation)
+        self.listing.refresh_from_db()
+        self.assertEqual(self.listing.status, Listing.Status.RESERVED)
 
     def test_cancelled_and_collected_reservations_are_not_active(self):
         for status in ("cancelled", "collected"):
