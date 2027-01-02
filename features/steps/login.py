@@ -23,7 +23,8 @@ def not_logged_in(context):
 @given('I am logged in as an "{role}"')
 def logged_in_as(context, role):
     # force_login needs no password, and hashing one is slow
-    context.test.client.force_login(User.objects.create_user(username="sam", role=User.Role[role.upper()]))
+    # each role has its own username, so that a scenario can change the user
+    context.test.client.force_login(User.objects.create_user(username=role.lower(), role=User.Role[role.upper()]))
 
 
 @given("a registered user")
