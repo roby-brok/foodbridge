@@ -7,7 +7,13 @@ from django.test import SimpleTestCase, TestCase
 
 from accounts.models import User
 from listings.models import Listing
-from reservations.exceptions import CollectionTimeRefused, FoodNotAvailable, OnlyForCharities
+from reservations.exceptions import (
+    CollectionTimeRefused,
+    FoodNotAvailable,
+    NotYourReservation,
+    OnlyForCharities,
+    ReservationNotActive,
+)
 from reservations.models import Reservation
 from reservations.repository import DatabaseReservations, ReservationRepository
 from reservations.service import ReservationService
@@ -30,6 +36,12 @@ class FakeReservations(ReservationRepository):
         listing.status = Listing.Status.RESERVED
         self.saved.append(reservation)
         return reservation
+
+    def cancel(self, reservation, listing_status):
+        if reservation not in self.saved or reservation.status != Reservation.Status.ACTIVE:
+            raise ReservationNotActive
+        reservation.status = Reservation.Status.CANCELLED
+        reservation.listing.status = listing_status
 
     def active_for(self, listing):
         return next((r for r in self.saved if r.listing_id == listing.pk and r.status == "active"), None)
@@ -113,6 +125,45 @@ class ReserveRulesTests(SimpleTestCase):
                 self.assertRefused(FoodNotAvailable, "This food is no longer available.")
 
 
+class CancelRulesTests(SimpleTestCase):
+    """FB-08: only that charity or an admin, as long as the reservation is active."""
+
+    def setUp(self):
+        self.donor, self.charity, self.other, self.listing = make_people_and_food()
+        self.now = NOON
+        self.service = ReservationService(FakeReservations(), clock=lambda: self.now)
+        self.reservation = self.service.reserve(self.listing, self.charity, NOON + timedelta(hours=5))
+
+    def test_the_charity_and_an_admin_can_cancel(self):
+        for user in (self.charity, User(pk=9, role=User.Role.ADMIN)):
+            with self.subTest(user=user):
+                self.setUp()
+                self.service.cancel(self.reservation, user)
+                self.assertEqual(self.reservation.status, Reservation.Status.CANCELLED)
+                self.assertEqual(self.listing.status, Listing.Status.AVAILABLE)
+
+    def test_nobody_else_can_cancel(self):
+        for user in (self.other, self.donor):
+            with self.subTest(user=user):
+                with self.assertRaises(NotYourReservation):
+                    self.service.cancel(self.reservation, user)
+                self.assertEqual(self.reservation.status, Reservation.Status.ACTIVE)
+                self.assertEqual(self.listing.status, Listing.Status.RESERVED)
+
+    def test_the_food_is_expired_from_the_deadline_on(self):
+        for now, status in ((DEADLINE - MINUTE, "available"), (DEADLINE, "expired"), (DEADLINE + MINUTE, "expired")):
+            with self.subTest(now=now):
+                self.setUp()
+                self.now = now
+                self.service.cancel(self.reservation, self.charity)
+                self.assertEqual(self.listing.status, status)
+
+    def test_cancelled_food_can_be_reserved_again_by_the_same_charity(self):
+        self.service.cancel(self.reservation, self.charity)
+        self.service.reserve(self.listing, self.charity, NOON + timedelta(hours=5))
+        self.assertEqual(self.listing.status, Listing.Status.RESERVED)
+
+
 class RepositoryTests:
     """The same checks run on the real repository and on the fake one, so the fake behaves like the real one."""
 
@@ -142,6 +193,20 @@ class RepositoryTests:
         self.assertEqual(self.repository.active_for(self.listing), reservation)
         self.assertEqual(list(self.repository.active_of(self.other)), [])
 
+    def test_a_cancelled_reservation_is_not_active_and_the_food_gets_its_new_status(self):
+        reservation = self.reserve(self.listing, self.charity)
+        self.repository.cancel(reservation, Listing.Status.AVAILABLE)
+        self.assertEqual(reservation.status, Reservation.Status.CANCELLED)
+        self.assertEqual(reservation.listing.status, Listing.Status.AVAILABLE)
+        self.assertIsNone(self.repository.active_for(self.listing))
+
+    def test_a_reservation_is_cancelled_only_once(self):
+        reservation = self.reserve(self.listing, self.charity)
+        self.repository.cancel(reservation, Listing.Status.EXPIRED)
+        with self.assertRaises(ReservationNotActive):
+            self.repository.cancel(reservation, Listing.Status.AVAILABLE)
+        self.assertEqual(reservation.listing.status, Listing.Status.EXPIRED)
+
 
 class FakeRepositoryTests(RepositoryTests, SimpleTestCase):
     def setUp(self):
@@ -169,6 +234,29 @@ class DatabaseRepositoryTests(RepositoryTests, TestCase):
         self.listing.refresh_from_db()
         self.assertEqual(self.listing.status, Listing.Status.AVAILABLE)
         self.assertIsNone(self.repository.active_for(self.listing))
+
+    def test_a_page_that_was_open_too_long_changes_nothing(self):
+        # somebody else cancelled it, and the food expired, after this page read the reservation
+        reservation = self.reserve(self.listing, self.charity)
+        Reservation.objects.update(status=Reservation.Status.CANCELLED)
+        Listing.objects.update(status=Listing.Status.EXPIRED)
+        with self.assertRaises(ReservationNotActive):
+            self.repository.cancel(reservation, Listing.Status.AVAILABLE)
+        self.listing.refresh_from_db()
+        self.assertEqual(self.listing.status, Listing.Status.EXPIRED)
+
+    def test_cancelling_saves_both_changes(self):
+        reservation = self.reserve(self.listing, self.charity)
+        self.repository.cancel(reservation, Listing.Status.AVAILABLE)
+        reservation = Reservation.objects.get()
+        self.assertEqual(reservation.status, Reservation.Status.CANCELLED)
+        self.assertEqual(reservation.listing.status, Listing.Status.AVAILABLE)
+
+    def test_if_the_listing_cannot_be_saved_the_reservation_stays_active(self):
+        reservation = self.reserve(self.listing, self.charity)
+        with patch.object(Listing.objects, "filter", side_effect=RuntimeError), self.assertRaises(RuntimeError):
+            self.repository.cancel(reservation, Listing.Status.AVAILABLE)
+        self.assertEqual(Reservation.objects.get().status, Reservation.Status.ACTIVE)
 
     def test_cancelled_and_collected_reservations_are_not_active(self):
         for status in ("cancelled", "collected"):

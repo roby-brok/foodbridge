@@ -145,3 +145,44 @@ class YourReservationsTests(ReservationPagesTestCase):
 
     def test_a_search_does_not_hide_the_reservations(self):
         self.assertContains(self.client.get(reverse("listings"), {"text": "cheese"}), "Mixed vegetables")
+
+
+class CancelPageTests(ReservationPagesTestCase):
+    """FB-08: the switch is off in these tests, because it stops only new reservations."""
+
+    def setUp(self):
+        super().setUp()
+        Listing.objects.update(status=Listing.Status.RESERVED)
+        self.reservation = Reservation.objects.create(
+            listing=self.listing, recipient=self.charity, collection_time=timezone.now() + timedelta(hours=2)
+        )
+        self.link = reverse("cancel_reservation", args=[self.reservation.pk])
+
+    def test_the_charity_cancels_and_sees_the_food_and_a_message(self):
+        response = self.client.post(self.link, follow=True)
+        self.assertRedirects(response, self.listing.get_absolute_url())
+        self.assertContains(response, "The reservation is cancelled.")
+        self.assertContains(response, '<span class="status">Available</span>', html=True)
+        self.assertNotContains(response, "Example Food Bank")
+
+    def test_pressing_cancel_twice_gives_a_message(self):
+        self.client.post(self.link)
+        self.assertContains(self.client.post(self.link, follow=True), "This reservation is not active any more.")
+
+    def test_only_the_charity_and_an_admin_see_the_cancel_button(self):
+        for user, shown in ((self.charity, True), (self.admin, True), (self.donor, False), (self.other, False)):
+            with self.subTest(user=user):
+                self.client.force_login(user)
+                self.assertEqual(self.link in self.client.get(self.listing.get_absolute_url()).content.decode(), shown)
+
+    def test_opening_the_link_cancels_nothing(self):
+        self.assertEqual(self.client.get(self.link).status_code, 405)
+        self.assertEqual(Reservation.objects.get().status, Reservation.Status.ACTIVE)
+
+    def test_an_anonymous_user_is_sent_to_the_login_page(self):
+        self.client.logout()
+        self.assertRedirects(self.client.post(self.link), f"{reverse('login')}?next={self.link}")
+        self.assertEqual(Reservation.objects.get().status, Reservation.Status.ACTIVE)
+
+    def test_a_reservation_that_does_not_exist_gives_a_404(self):
+        self.assertEqual(self.client.post(reverse("cancel_reservation", args=[999])).status_code, 404)
