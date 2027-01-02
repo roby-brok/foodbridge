@@ -25,6 +25,11 @@
     {% endif %}
   </header>
   <main id="content">
+    {% if messages %}
+    <div class="messages" role="status">
+      {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+    </div>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
 </body>

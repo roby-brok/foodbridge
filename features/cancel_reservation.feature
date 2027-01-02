@@ -1,4 +1,3 @@
-@wip
 Feature: Cancel a reservation
   As a charity I want to cancel if plans change
   so that the food can go to someone else.
@@ -35,6 +34,8 @@ Feature: Cancel a reservation
       | another charity       |
       | the donor of the food |
 
+  # @wip until the expiry command of FB-11 is on main
+  @wip
   Scenario: The expiry command was faster
     Given I am logged in as a "Recipient"
     And I have reserved a listing with a deadline at 18:00

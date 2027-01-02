@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Reserve {{ listing.title }}{% endblock %}
+
+{% block content %}
+<div class="narrow">
+  <h1>Reserve {{ listing.title }}</h1>
+  {% include "listings/details.html" %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Reserve</button>
+  </form>
+</div>
+{% endblock %}
