@@ -189,6 +189,11 @@ form > div {
   margin-bottom: 1rem;
 }
 
+/* Two buttons under each other, for example cancel and confirm: room for a thumb between them */
+main form + form {
+  margin-top: 1rem;
+}
+
 label {
   display: block;
   margin-bottom: 0.25rem;
