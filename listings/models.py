@@ -70,6 +70,10 @@ class Listing(models.Model):
             return self.Status.EXPIRED
         return self.Status(self.status)
 
+    def can_be_confirmed_by(self, user):
+        """Only the donor of the food or an admin confirms its collection (FB-14)."""
+        return user.role == user.Role.ADMIN or user.pk == self.donor_id
+
     def clean(self):
         # only new listings: an old one may have passed its deadline already (FB-05, FB-11)
         if not self._state.adding:

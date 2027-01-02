@@ -1,4 +1,3 @@
-@wip
 Feature: Reserve a collection
   As a charity I want to reserve available food and choose a collection time
   so that it is held for us.
@@ -6,6 +5,7 @@ Feature: Reserve a collection
   Scenario: Reserve available food
     Given I am logged in as a "Recipient"
     And an "Available" listing with a deadline at 18:00
+    And the time is 12:00
     When I reserve it with the collection time 17:00
     Then my reservation is active for 17:00
     And the listing shows "Reserved"

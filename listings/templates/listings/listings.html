@@ -3,6 +3,21 @@
 {% block title %}Food on offer{% endblock %}
 
 {% block content %}
+{% if reservations %}
+<section aria-labelledby="your-reservations">
+  <h2 id="your-reservations">Your reservations</h2>
+  <div class="cards">
+    {% for reservation in reservations %}
+    <article>
+      <h3><a href="{{ reservation.listing.get_absolute_url }}">{{ reservation.listing.title }}</a></h3>
+      <p><span class="status">{{ reservation.listing.current_status.label }}</span></p>
+      <p>Collection time: {{ reservation.collection_time|date:"D j M Y, H:i" }}</p>
+      <p>{{ reservation.listing.location }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 <h1>Food on offer</h1>
 <form class="search" role="search">
   {{ form }}
